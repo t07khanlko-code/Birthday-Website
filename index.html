@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bori ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- THEME COLORS --- */
+        :root {
+            --maroon: #800000;
+            --pink: #ff99ac;
+            --light-pink: #fff0f3;
+            --white: #ffffff;
+            --text: #333333;
+            --cake-body: #fce4ec;
+            --candle-color: #ff99ac;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to top, #fff0f3 0%, #ffffff 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Dancing Script', cursive; color: var(--maroon); }
+
+        /* --- INTRO OVERLAY --- */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.98); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .start-btn {
+            padding: 15px 40px; font-size: 1.4rem;
+            background: var(--maroon); color: white; border: none;
+            border-radius: 50px; cursor: pointer; margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+            transition: transform 0.3s; border: 2px solid white;
+        }
+        .start-btn:hover { transform: scale(1.05); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 20px;
+        }
+        .hero h1 {
+            font-size: 3.5rem; line-height: 1.2; text-shadow: 2px 2px 0px rgba(255, 153, 172, 0.3);
+        }
+        .subtitle {
+            font-size: 1.1rem; margin-top: 15px; color: #555;
+            font-style: italic; border-top: 2px solid var(--pink); padding-top: 15px;
+            max-width: 80%;
+        }
+        .scroll-down {
+            position: absolute; bottom: 30px; animation: bounce 2s infinite;
+            color: var(--maroon); font-size: 1.5rem;
+        }
+        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+
+        /* --- TIMELINE --- */
+        section { padding: 60px 20px; max-width: 900px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.8rem; margin-bottom: 50px; border-bottom: 3px double var(--pink); display: inline-block; padding-bottom: 10px; }
+        .section-center { text-align: center; }
+
+        .timeline { position: relative; margin-top: 20px; }
+        .timeline::after {
+            content: ''; position: absolute; width: 4px; background-color: var(--pink);
+            top: 0; bottom: 0; left: 50%; margin-left: -2px;
+        }
+        .container {
+            padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box;
+        }
+        .container::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            right: -10px; background-color: white; border: 5px solid var(--maroon);
+            top: 20px; border-radius: 50%; z-index: 10;
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -10px; }
+        
+        /* Arrows */
+        .left::before {
+            content: " "; position: absolute; top: 25px; right: 30px; z-index: 1;
+            border: medium solid white; border-width: 10px 0 10px 10px; border-color: transparent transparent transparent var(--pink);
+        }
+        .right::before {
+            content: " "; position: absolute; top: 25px; left: 30px; z-index: 1;
+            border: medium solid white; border-width: 10px 10px 10px 0; border-color: transparent var(--pink) transparent transparent;
+        }
+
+        .content {
+            padding: 20px; background: white; border-radius: 12px;
+            border: 2px solid var(--pink); box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .content h3 { font-size: 1.6rem; margin-bottom: 8px; }
+        .content p { font-size: 0.95rem; line-height: 1.6; color: #444; }
+
+        /* --- NEW: INTERACTIVE CAKE SECTION --- */
+        .cake-container {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 50px 0;
+        }
+        
+        .cake {
+            position: relative; width: 250px; height: 200px;
+            background: var(--cake-body); border-radius: 20px 20px 0 0;
+            box-shadow: 0 10px 0px #e1bee7 inset;
+            border-bottom: 10px solid var(--maroon);
+            margin-top: 50px; cursor: pointer;
+        }
+
+        .icing {
+            position: absolute; top: 0; left: 0; background: white;
+            width: 100%; height: 60px; border-radius: 20px 20px 30px 30px;
+            border-bottom: 5px solid #f8bbd0;
+        }
+
+        .candle {
+            position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+            width: 15px; height: 50px; background: var(--maroon);
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            width: 15px; height: 25px; background: orange;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 10px orange, 0 0 20px yellow;
+        }
+
+        @keyframes flicker { 0% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0.8; transform: translateX(-50%) scale(0.9); } }
+
+        .wish-message {
+            margin-top: 30px; font-size: 1.5rem; color: var(--maroon);
+            font-family: 'Dancing Script', cursive; opacity: 0; transition: opacity 1s;
+        }
+
+        /* --- LETTER --- */
+        .letter-container {
+            background: #fff; padding: 40px; border-radius: 10px;
+            border: 2px solid var(--maroon); position: relative; margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .letter-container::before {
+            content: '❤'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            background: white; padding: 0 15px; color: var(--maroon); font-size: 2rem;
+        }
+        
+        /* --- MUSIC PLAYER --- */
+        .music-player {
+            position: fixed; bottom: 20px; right: 20px; z-index: 1000;
+            background: white; padding: 10px 20px; border-radius: 30px;
+            border: 2px solid var(--maroon); cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2); font-weight: bold; color: var(--maroon);
+        }
+        .spin { animation: spin 4s linear infinite; display: inline-block; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--maroon); color: white; text-align: center;
+            padding: 50px 20px; margin-top: 60px;
+        }
+
+        /* --- MOBILE FIXES --- */
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+            .container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .container::before { left: 60px; border: medium solid white; border-width: 10px 10px 10px 0; border-color: transparent var(--pink) transparent transparent; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0%; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Screen -->
+    <div id="intro-overlay">
+        <h1>For My Bori ❤️</h1>
+        <button class="start-btn" onclick="startExperience()">Open Gift 🎁</button>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-player" onclick="toggleMusic()">
+        <span class="spin">🎵</span> <span id="music-status">Play Music</span>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 id="greeting">Happy Birthday,<br>Mere pyari si Bori</h1>
+        <p class="subtitle">"Apko nahi pata hai ap mere liya kitna jayada Important ho"</p>
+        <div class="scroll-down"><i class="fas fa-chevron-down"></i></div>
+    </header>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="section-center">
+            <h2 class="section-title">Our Story</h2>
+        </div>
+        <div class="timeline">
+            <!-- 1. Sahil -->
+            <div class="container left">
+                <div class="content">
+                    <h3>Sahil</h3>
+                    <p>Jab hame dono milta tha to Bass do anjaan log tha bass isa khyal ke sath ki kya hame open up hona chahiye? kya ye insaan sahi hai?</p>
+                </div>
+            </div>
+            <!-- 2. Ashiyana -->
+            <div class="container right">
+                <div class="content">
+                    <h3>Ashiyana</h3>
+                    <p>Hame dono ak dusre ko jaan chuka hai ki, ak dusre ke safe space hai 🤌🏼</p>
+                </div>
+            </div>
+            <!-- 3. Dastane Bori -->
+            <div class="container left">
+                <div class="content">
+                    <h3>Dastane Bori</h3>
+                    <p>Bori ki shuruwat to bass ak tont se hui thi 😁, Par ab bori keval ak world nahi hai vo khud me hi ak Emotion ban chuka hai🙌🏼,<br><br>
+                    Pyar a raha hai bori bol deta hu 🤗,<br>
+                    gussa a rahi hai bori bol deta hu 😑,<br>
+                    Miss kar raha hu bori bol deta hu 🥺,<br>
+                    ab bori khud me hi ak Dastan hai 😎</p>
+                </div>
+            </div>
+            <!-- 4. Hisaar-e-Ishq -->
+            <div class="container right">
+                <div class="content">
+                    <h3>Hisaar-e-Ishq</h3>
+                    <p>Yaha tak ata ata dono ke din me kuch to ho gaya tha 🙈</p>
+                </div>
+            </div>
+            <!-- 5. Tasleem-e-Ishq -->
+            <div class="container left">
+                <div class="content">
+                    <h3>Tasleem-e-Ishq</h3>
+                    <p>Mere izhaar ne jo dastak di dil par, tumne bhi khamoshi tod di.<br>Haath badhaya tha humne jo mohabbat ka, aaj tumne bhi use thaam li 💫</p>
+                </div>
+            </div>
+            <!-- 6. Duriya-e-Fasla -->
+            <div class="container right">
+                <div class="content">
+                    <h3>Duriya-e-Fasla</h3>
+                    <p>Yaha dono thoda realistic hoke sochata hai ki kahi ye jaldi to Nahi hai, Aur bori ko time chahiye tha 🤌🏼</p>
+                </div>
+            </div>
+            <!-- 7. Mohabbat -->
+            <div class="container left">
+                <div class="content">
+                    <h3>Mohabbat</h3>
+                    <p>I even fall more in love.</p>
+                </div>
+            </div>
+            <!-- 8. Mohabbat ki Kashti -->
+            <div class="container right">
+                <div class="content">
+                    <h3>Mohabbat ki Kashti</h3>
+                    <p>Na hum sirf dost hain, na rishte ko naam diya,<br>
+                    bas ek-dusre ko samajhne ka silsila shuru kiya.<br>
+                    Is beech ke har pal, har baat ne dheere-dheere,<br>
+                    humein aur zyada apna, aur zyada mohabbat se bhara diya 🤌🏼</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Make a Wish Section (Replaces Gallery) -->
+    <section id="wish">
+        <div class="section-center">
+            <h2 class="section-title">Make a Wish ✨</h2>
+            <p style="color: #666;">Close your eyes, make a wish, and click the candle to blow it out!</p>
+            
+            <div class="cake-container">
+                <div class="cake" onclick="blowCandle()">
+                    <div class="icing"></div>
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+                <div class="wish-message" id="wish-msg">
+                    Inshallah, may all your beautiful dreams come true! 🎂
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section id="letter">
+        <div class="section-center">
+            <h2 class="section-title">A Letter From Bora</h2>
+        </div>
+        <div class="letter-container">
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #333;">
+                <strong>To,<br>The Bori</strong><br>
+                <strong>Subject:</strong> To say Happy Birthday to my pyari si cute si bori.
+                <br><br>
+                Dear Bori,
+                <br><br>
+                Happy Birthday mere jaan, apko apke janamdin ki bahut dher sari mubarakbaad, allah apke sare sapna soch kare. Mere dua hai ap apna har sapna ko hasil kare aur jindagi me khush rahe.
+                <br><br>
+                Apka jayada itna jayada time leliya hai aur jayada nahi lunga, ap apna janamdin khub maja ke sath enjoy kariye.
+                <br><br>
+                Thank you,
+                <br>
+                Apka sincerely,
+                <br>
+                <strong>Bora</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️ specifically for Bori.</p>
+        <h2 style="color: var(--pink); margin-top: 10px;">I Love You</h2>
+    </footer>
+
+    <script>
+        // --- START EXPERIENCE ---
+        function startExperience() {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.remove(), 800);
+
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.5;
+            audio.play().catch(error => {
+                console.log("Autoplay prevented by browser.");
+            });
+            document.getElementById('music-status').innerText = "Playing";
+        }
+
+        // --- MUSIC TOGGLE ---
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const status = document.getElementById('music-status');
+            
+            if (audio.paused) {
+                audio.play();
+                status.innerText = "Playing";
+            } else {
+                audio.pause();
+                status.innerText = "Paused";
+            }
+        }
+
+        // --- BLOW CANDLE ACTION ---
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const msg = document.getElementById('wish-msg');
+            
+            // 1. Remove flame
+            flame.style.display = 'none';
+            
+            // 2. Show message
+            msg.style.opacity = '1';
+            
+            // 3. Explode Confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#800000', '#ff99ac', '#ffffff']
+            });
+        }
+
+        // --- SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.content, .letter-container, .cake-container').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
